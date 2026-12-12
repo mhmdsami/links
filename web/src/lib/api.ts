@@ -62,10 +62,13 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<A
 }
 
 export const linksApi = {
-  async list(input: { limit?: number; offset?: number } = {}): Promise<{ data: Link[]; pagination: Pagination }> {
+  async list(
+    input: { limit?: number; offset?: number; q?: string } = {},
+  ): Promise<{ data: Link[]; pagination: Pagination }> {
     const params = new URLSearchParams();
     if (input.limit !== undefined) params.set("limit", String(input.limit));
     if (input.offset !== undefined) params.set("offset", String(input.offset));
+    if (input.q?.trim()) params.set("q", input.q.trim());
     const query = params.toString();
     const result = await request<Link[]>(`/api/admin/link${query ? `?${query}` : ""}`);
     return {

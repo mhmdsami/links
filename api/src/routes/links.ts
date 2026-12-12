@@ -1,4 +1,4 @@
-import { count, desc, eq } from "drizzle-orm";
+import { count, desc, eq, like, or } from "drizzle-orm";
 import { Hono } from "hono";
 import { validator } from "hono/validator";
 import type { Env } from "../env";
@@ -30,15 +30,21 @@ app.use(async (c, next) => {
 app.get("/", async (c) => {
   const limit = Math.min(Math.max(Number(c.req.query("limit")) || 25, 1), 100);
   const offset = Math.max(Number(c.req.query("offset")) || 0, 0);
+  const q = (c.req.query("q") ?? "").trim();
+  const pattern = `%${q}%`;
+  const filter = q
+    ? or(like(link.code, pattern), like(link.url, pattern))
+    : undefined;
   const db = c.get("db");
   const [data, totals] = await Promise.all([
     db
       .select()
       .from(link)
+      .where(filter)
       .orderBy(desc(link.createdAt), desc(link.id))
       .limit(limit)
       .offset(offset),
-    db.select({ total: count() }).from(link),
+    db.select({ total: count() }).from(link).where(filter),
   ]);
   const total = totals[0]?.total ?? 0;
   return c.json({

@@ -26,7 +26,7 @@ export function GoogleSignIn({ callbackURL = "/" }: { callbackURL?: string }) {
 
   return (
     <div className="space-y-3">
-      <Button onClick={signIn} disabled={busy} variant="outline" className="h-10 w-full px-5">
+      <Button onClick={signIn} disabled={busy} className="w-full">
         {busy ? (
           <>
             <Loader2 className="animate-spin" aria-hidden />
@@ -40,15 +40,11 @@ export function GoogleSignIn({ callbackURL = "/" }: { callbackURL?: string }) {
               <path fill="#FBBC05" d="M5 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.2 6.8C.4 8.4 0 10.2 0 12s.4 3.6 1.2 5.2L5 14.3z" />
               <path fill="#EA4335" d="M12 4.7c2.3 0 3.8 1 4.7 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.2 0 3.1 2.9 1.2 6.8L5 9.7c1-2.9 3.8-5 7-5z" />
             </svg>
-            Sign in with Google
+            Continue with Google
           </>
         )}
       </Button>
-      {error && (
-        <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-[13px] text-destructive">
-          {error}
-        </p>
-      )}
+      {error && <p role="alert" className="mt-3 text-xs text-destructive">{error}</p>}
     </div>
   );
 }

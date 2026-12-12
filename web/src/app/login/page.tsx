@@ -19,10 +19,13 @@ export default async function LoginPage() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center p-6">
-      <div className="w-full max-w-sm rounded-md border border-border bg-card p-6">
-        <Logo />
-        <h1 className="mt-5 text-lg font-semibold">Sign in</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Continue with Google to manage your links.</p>
+      <div className="w-full max-w-sm rounded-lg border border-border bg-card p-8 shadow-[var(--shadow-card)]">
+        <div className="flex items-center gap-2">
+          <Logo showWord={false} />
+          <h1 className="font-mono text-xl font-medium tracking-tight">links</h1>
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">Short links, kept simple.</p>
+        <h2 className="mt-7 text-base font-medium">Sign in</h2>
         <div className="mt-6">
           <GoogleSignIn />
         </div>
