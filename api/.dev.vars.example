@@ -1,4 +1,8 @@
 # Local Worker variables. Copy to .dev.vars; never commit the real file.
+# Run `turso dev --db-file local.db` to serve a local libSQL database.
+TURSO_DATABASE_URL=http://127.0.0.1:8080
+TURSO_AUTH_TOKEN=
+
 BETTER_AUTH_URL=http://localhost:3000/api/auth
 BETTER_AUTH_SECRET=replace-with-a-long-random-string
 GOOGLE_CLIENT_ID=

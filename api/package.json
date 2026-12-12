@@ -11,14 +11,14 @@
     "dev": "wrangler dev --port 3000",
     "deploy": "wrangler deploy",
     "generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply links-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply links-db --remote",
+    "db:migrate": "drizzle-kit migrate",
     "types": "tsc --noEmit",
     "test": "bun test",
     "gate": "bun run types && bun run test"
   },
   "dependencies": {
     "@better-auth/expo": "1.7.14",
+    "@libsql/client": "^0.18.0",
     "better-auth": "^1.7.14",
     "drizzle-orm": "^0.45.4",
     "drizzle-zod": "^0.7.1",

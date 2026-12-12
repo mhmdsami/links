@@ -1,6 +1,6 @@
 # links API
 
-Hono API running on Cloudflare Workers with D1 and better-auth (Google).
+Hono API running on Cloudflare Workers with Turso and better-auth (Google).
 All routes live under `/api/*` on the web hostname.
 
 ## Requirements
@@ -15,7 +15,11 @@ All routes live under `/api/*` on the web hostname.
 ```bash
 bun install
 cp .dev.vars.example .dev.vars
-bun run db:migrate:local
+
+# in another terminal
+turso dev --db-file local.db
+
+TURSO_DATABASE_URL=http://127.0.0.1:8080 TURSO_AUTH_TOKEN=local bun run db:migrate
 bun run dev
 ```
 
@@ -38,34 +42,30 @@ The web Worker owns short-link redirects and calls `/api/redirect/:code`.
 
 ## Database
 
-D1 binding `DB`, database `links-db`.
+Turso database via `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`.
 
 ```bash
 bun run generate            # drizzle-kit generate
-bun run db:migrate:local    # apply to the local Wrangler D1
-bun run db:migrate:remote   # apply to the production D1
-```
-
-To import an old SQLite database once:
-
-```bash
-./scripts/import-sqlite.sh path/to/db.sqlite
+bun run db:migrate          # apply migrations
 ```
 
 ## Environment
 
 Production values in `wrangler.jsonc`:
 
+- `TURSO_DATABASE_URL`: libSQL URL
 - `BETTER_AUTH_URL`: web origin plus `/api/auth`
 - `TRUSTED_ORIGINS`: web origin and `links://`
 
 Worker secrets:
 
+- `TURSO_AUTH_TOKEN`
 - `BETTER_AUTH_SECRET`
 - `GOOGLE_CLIENT_ID`
 - `GOOGLE_CLIENT_SECRET`
 
 ```bash
+bunx wrangler secret put TURSO_AUTH_TOKEN
 bunx wrangler secret put BETTER_AUTH_SECRET
 bunx wrangler secret put GOOGLE_CLIENT_ID
 bunx wrangler secret put GOOGLE_CLIENT_SECRET
